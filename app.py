@@ -10,7 +10,7 @@ load_dotenv()
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-api_key = os.getenv("GROQ_API_KEY")
+api_key =os.getenv("GROQ_API_KEY") or st.secrets["GROQ_API_KEY"]
 
 if api_key:
     client = Groq(api_key=api_key)
